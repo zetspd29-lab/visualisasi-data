@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Rekapitulasi & Analisis Nilai Seni Budaya - SMKN 2 Luwu Utara</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#1E3A5F',
+              light: '#2B4F7E',
+              dark: '#142842',
+            },
+            emerald: {
+              DEFAULT: '#059669',
+            },
+            amber: {
+              DEFAULT: '#D97706',
+            },
+            crimson: {
+              DEFAULT: '#DC2626',
+            },
+            surface: '#F8FAFC',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased selection:bg-[#1E3A5F] selection:text-white">
+
+  <!-- Header Utama -->
+  <header class="bg-gradient-to-r from-[#1E3A5F] via-[#244672] to-[#1E3A5F] text-white shadow-lg border-b border-slate-700/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <!-- Container Kedua Logo Resmi (Tut Wuri Handayani & SMKN 2 Luwu Utara) -->
+          <div class="flex items-center gap-2.5 shrink-0">
+            <!-- Logo 1: Tut Wuri Handayani -->
+            <div class="relative group w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/95 p-1.5 shadow-md border border-white/40 flex items-center justify-center transition-transform duration-200 hover:scale-105" title="Logo Tut Wuri Handayani (Klik ikon kamera untuk unggah file kustom)">
+              <img id="custom-logo-tutwuri" class="hidden w-full h-full object-contain rounded-xl" alt="Logo Tut Wuri Handayani" />
+              <!-- SVG Vektor Presisi Tinggi Tut Wuri Handayani -->
+              <svg id="svg-logo-tutwuri" viewBox="0 0 200 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <path id="tutwuriTextArc" d="M 30,88 A 76,76 0 0,1 170,88" />
+                </defs>
+                <!-- Perisai Segilima Biru -->
+                <polygon points="100,8 190,68 158,196 42,196 10,68" fill="#1877B8" stroke="#0F4C81" stroke-width="5" stroke-linejoin="round" />
+                <!-- Teks Melengkung TUT WURI HANDAYANI -->
+                <text fill="#1E293B" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="800" letter-spacing="1.1">
+                  <textPath href="#tutwuriTextArc" startOffset="50%" text-anchor="middle">TUT WURI HANDAYANI</textPath>
+                </text>
+                <!-- Ekor Garuda Putih (5 Helai) -->
+                <path d="M 74,102 L 66,54 L 82,64 L 88,46 L 100,38 L 112,46 L 118,64 L 134,54 L 126,102 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round" />
+                <line x1="84" y1="64" x2="88" y2="95" stroke="#1E293B" stroke-width="2" />
+                <line x1="100" y1="45" x2="100" y2="92" stroke="#1E293B" stroke-width="2" />
+                <line x1="116" y1="64" x2="112" y2="95" stroke="#1E293B" stroke-width="2" />
+                <!-- Sayap Kiri & Kanan Putih -->
+                <path d="M 85,112 C 62,92 38,96 34,76 C 24,104 28,136 52,154 C 66,164 82,162 92,155 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 115,112 C 138,92 162,96 166,76 C 176,104 172,136 148,154 C 134,164 118,162 108,155 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round" />
+                <!-- Detail Bulu Sayap -->
+                <path d="M 38,118 Q 54,124 66,118 M 42,134 Q 58,138 70,132" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" />
+                <path d="M 162,118 Q 146,124 134,118 M 158,134 Q 142,138 130,132" fill="none" stroke="#1E293B" stroke-width="2" stroke-linecap="round" />
+                <!-- Obor & Lidah Api Kuning-Oranye -->
+                <path d="M 100,82 C 114,104 120,126 100,144 C 80,126 86,104 100,82 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round" />
+                <path d="M 100,98 C 107,112 109,126 100,138 C 91,126 93,112 100,98 Z" fill="#FDE047" />
+                <!-- Gagang Obor -->
+                <rect x="94" y="143" width="12" height="14" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2" />
+                <!-- Buku Terbuka Putih di Bagian Bawah -->
+                <path d="M 54,164 Q 77,156 100,166 Q 123,156 146,164 L 142,180 Q 121,172 100,180 Q 79,172 58,180 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round" />
+                <line x1="100" y1="166" x2="100" y2="180" stroke="#1E293B" stroke-width="2.2" />
+              </svg>
+              <!-- Tombol Unggah Kustom saat Hover -->
+              <label for="upload-tutwuri" class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#1E3A5F] text-white border border-white shadow flex items-center justify-center cursor-pointer transition-opacity" title="Unggah file Logo Tut Wuri Handayani">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <input type="file" id="upload-tutwuri" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 'tutwuri')" />
+              </label>
+            </div>
+
+            <!-- Logo 2: SMKN 2 Luwu Utara -->
+            <div class="relative group w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white/95 p-1.5 shadow-md border border-white/40 flex items-center justify-center transition-transform duration-200 hover:scale-105" title="Logo SMKN 2 Luwu Utara (Klik ikon kamera untuk unggah file kustom)">
+              <img id="custom-logo-skanda" class="hidden w-full h-full object-contain rounded-xl" alt="Logo SMKN 2 Luwu Utara" />
+              <!-- SVG Vektor Presisi Tinggi SMKN 2 Luwu Utara -->
+              <svg id="svg-logo-skanda" viewBox="0 0 200 210" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <path id="skandaRibbonArc" d="M 42,163 Q 100,179 158,163" />
+                </defs>
+                <!-- Perisai Segilima Biru Tua Berbingkai Biru Muda -->
+                <polygon points="100,8 190,68 158,196 42,196 10,68" fill="#000B8C" stroke="#0EA5E9" stroke-width="6" stroke-linejoin="round" />
+                <!-- Bintang Kuning di Puncak -->
+                <polygon points="100,19 103.5,28 113,28 105.5,33.5 108,42.5 100,37 92,42.5 94.5,33.5 87,28 96.5,28" fill="#FEF08A" />
+                <!-- Payung Kerajaan Luwu Oranye-Kuning -->
+                <path d="M 48,66 C 48,44 152,44 152,66 Q 139,61 126,66 Q 113,61 100,66 Q 87,61 74,66 Q 61,61 48,66 Z" fill="#EA580C" stroke="#FACC15" stroke-width="1.8" stroke-linejoin="round" />
+                <!-- Roda Gerigi Merah Berbingkai Abu-abu -->
+                <circle cx="100" cy="112" r="38" fill="none" stroke="#DC2626" stroke-width="9" stroke-dasharray="11 5.5" />
+                <circle cx="100" cy="112" r="34" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3" />
+                <!-- Buku Terbuka di Tengah Roda Gerigi -->
+                <path d="M 74,124 Q 87,118 100,125 Q 113,118 126,124 L 123,134 Q 111,128 100,134 Q 89,128 77,134 Z" fill="#FFFFFF" stroke="#1E1B4B" stroke-width="2.2" stroke-linejoin="round" />
+                <line x1="100" y1="125" x2="100" y2="134" stroke="#1E1B4B" stroke-width="2" />
+                <!-- Pena Bulu di Atas Buku -->
+                <path d="M 88,121 C 94,106 105,94 118,88 C 114,101 104,113 88,121 Z" fill="#1E1B4B" />
+                <line x1="86" y1="123" x2="112" y2="94" stroke="#38BDF8" stroke-width="1.3" />
+                <!-- Pita Kuning Bertuliskan SMKN 2 LUWU UTARA -->
+                <polygon points="36,144 50,154 42,168 34,158" fill="#FACC15" stroke="#1E1B4B" stroke-width="1.5" />
+                <polygon points="164,144 150,154 158,168 166,158" fill="#FACC15" stroke="#1E1B4B" stroke-width="1.5" />
+                <path d="M 44,151 Q 100,168 156,151 L 152,167 Q 100,183 48,167 Z" fill="#FEF08A" stroke="#1E1B4B" stroke-width="1.8" stroke-linejoin="round" />
+                <text fill="#0F172A" font-family="Inter, Arial, sans-serif" font-size="10.2" font-weight="900" letter-spacing="0.4">
+                  <textPath href="#skandaRibbonArc" startOffset="50%" text-anchor="middle">SMKN 2 LUWU UTARA</textPath>
+                </text>
+              </svg>
+              <!-- Tombol Unggah Kustom saat Hover -->
+              <label for="upload-skanda" class="opacity-0 group-hover:opacity-100 focus-within:opacity-100 absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-[#1E3A5F] text-white border border-white shadow flex items-center justify-center cursor-pointer transition-opacity" title="Unggah file Logo SMKN 2 Luwu Utara">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+                <input type="file" id="upload-skanda" accept="image/*" class="hidden" onchange="handleLogoUpload(event, 'skanda')" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Judul & Identitas Sekolah -->
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider bg-white/15 text-blue-100 rounded-full border border-white/15">
+                SMKN 2 Luwu Utara
+              </span>
+              <span class="px-2.5 py-0.5 text-xs font-semibold bg-emerald-500/20 text-emerald-200 rounded-full border border-emerald-400/30">
+                Kelas X AKL • TP 2024/2025
+              </span>
+              <span class="px-2.5 py-0.5 text-xs font-bold bg-amber-500/25 text-amber-200 rounded-full border border-amber-400/40">
+                KKM: 76
+              </span>
+            </div>
+            <h1 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white">
+              Dashboard Rekapitulasi & Analisis Nilai Seni Budaya
+            </h1>
+            <p class="text-xs sm:text-sm text-blue-100/80 mt-0.5">
+              SMKN 2 Luwu Utara (Kelas X AKL | TP 2024/2025 | KKM: 76) — Data Terverifikasi & Terkoreksi
+            </p>
+          </div>
+        </div>
+
+        <!-- Info Ringkas Formula -->
+        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl px-4 py-3 text-xs text-blue-100 shrink-0">
+          <div class="font-semibold text-white mb-0.5">Formula Pembobotan Rapor:</div>
+          <div class="font-mono text-[11px] text-amber-200">NA = P + Q + UTS + (2 × NUAS)</div>
+          <div class="font-mono text-[11px] text-emerald-200">NR = NA / 5 &nbsp;|&nbsp; Predikat: A(≥92) B(84-91) C(76-83) D(&lt;76)</div>
+        </div>
+      </div>
+
+      <!-- Tab Navigasi Periode & Audit -->
+      <nav class="mt-6 flex flex-wrap gap-2 border-t border-white/15 pt-4" aria-label="Navigasi Periode">
+        <button onclick="switchTab('ganjil')" id="tab-ganjil"
+          class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer">
+          <span>Semester Ganjil</span>
+          <span id="badge-tab-ganjil" class="px-2 py-0.5 text-xs rounded-full bg-white/20">22 Siswa</span>
+        </button>
+        <button onclick="switchTab('genap')" id="tab-genap"
+          class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer">
+          <span>Semester Genap (Terkoreksi)</span>
+          <span class="px-2 py-0.5 text-xs rounded-full bg-emerald-500/30 text-emerald-100">Audit Fixed</span>
+        </button>
+        <button onclick="switchTab('tahunan')" id="tab-tahunan"
+          class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer">
+          <span>Rata-Rata Tahunan</span>
+        </button>
+        <button onclick="switchTab('audit')" id="tab-audit"
+          class="tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 flex items-center gap-2 cursor-pointer ml-auto">
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Temuan Audit & Perbaikan</span>
+          <span class="px-2 py-0.5 text-xs rounded-full bg-amber-500 text-white font-bold">5</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Toast Notifikasi Non-Blocking -->
+    <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 bg-[#1E3A5F] text-white px-4 py-3 rounded-2xl shadow-xl border border-white/15 flex items-center gap-3 text-sm font-medium transition-all">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Pesan notifikasi</span>
+    </div>
+
+    <!-- =========================================================
+         VIEW 1: DASHBOARD ANALISIS NILAI (GANJIL / GENAP / TAHUNAN)
+         ========================================================= -->
+    <div id="view-dashboard" class="space-y-6">
+
+      <!-- Banner Informasi Periode Aktif -->
+      <div id="period-banner" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div id="period-dot" class="w-3 h-3 rounded-full bg-[#1E3A5F] shrink-0"></div>
+          <div>
+            <h2 id="period-title" class="text-base font-bold text-[#1E3A5F]">Semester Genap (Terkoreksi)</h2>
+            <p id="period-desc" class="text-xs text-slate-500">Menampilkan hasil perbaikan rumus rata-rata tugas Q pada Auliani (NR terkoreksi dari 78,75 menjadi 87,10).</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-medium text-slate-600 bg-slate-100 px-3 py-1.5 rounded-xl self-start sm:self-auto">
+          <span>Standar KKM:</span>
+          <span class="font-bold text-[#1E3A5F]">76,00</span>
+        </div>
+      </div>
+
+      <!-- 4 Kartu KPI Dinamis -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" aria-label="Ringkasan KPI">
+        <!-- KPI 1: Rata-Rata Kelas -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Rata-Rata Kelas</span>
+            <span class="p-2 rounded-xl bg-[#1E3A5F]/10 text-[#1E3A5F]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-mean" class="text-3xl font-extrabold text-[#1E3A5F]">83,43</span>
+            <span id="kpi-mean-pred" class="px-2 py-0.5 text-xs font-bold rounded-lg bg-amber-100 text-amber-800">Predikat C</span>
+          </div>
+          <p id="kpi-mean-sub" class="text-xs text-slate-500 mt-2">Selisih +7,43 poin di atas KKM (76)</p>
+        </div>
+
+        <!-- KPI 2: Tingkat Ketuntasan -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tingkat Ketuntasan</span>
+            <span class="p-2 rounded-xl bg-[#059669]/10 text-[#059669]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-pass-rate" class="text-3xl font-extrabold text-[#059669]">95,45%</span>
+            <span id="kpi-pass-count" class="text-xs font-semibold text-slate-600">(21 / 22 Siswa)</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-2 mt-2.5 overflow-hidden">
+            <div id="kpi-pass-bar" class="bg-[#059669] h-2 rounded-full transition-all duration-500" style="width: 95.45%"></div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Nilai Tertinggi -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Nilai Tertinggi</span>
+            <span class="p-2 rounded-xl bg-blue-50 text-blue-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-max-val" class="text-3xl font-extrabold text-slate-900">87,10</span>
+            <span class="px-2 py-0.5 text-xs font-bold rounded-lg bg-blue-100 text-blue-800">Predikat B</span>
+          </div>
+          <p id="kpi-max-name" class="text-xs font-semibold text-[#1E3A5F] mt-2 truncate">AULIANI (Absen 01)</p>
+        </div>
+
+        <!-- KPI 4: Nilai Terendah -->
+        <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:shadow-md transition-shadow">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Nilai Terendah</span>
+            <span class="p-2 rounded-xl bg-[#DC2626]/10 text-[#DC2626]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="kpi-min-val" class="text-3xl font-extrabold text-[#DC2626]">70,00</span>
+            <span id="kpi-min-pred" class="px-2 py-0.5 text-xs font-bold rounded-lg bg-red-100 text-red-800">Predikat D</span>
+          </div>
+          <p id="kpi-min-name" class="text-xs font-semibold text-slate-700 mt-2 truncate">ANDINI BIN S. (Absen 02)</p>
+        </div>
+      </section>
+
+      <!-- Dua Grafik Interaktif Berdampingan -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6" aria-label="Visualisasi Grafik Nilai">
+        <!-- Grafik Batang Perbandingan NR Siswa -->
+        <div class="lg:col-span-8 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-[#1E3A5F]">Grafik Perbandingan Nilai Rapor (NR) Siswa</h3>
+              <p class="text-xs text-slate-500">Klik pada batang grafik siswa untuk melihat rincian sub-nilai & simulasi perbaikan</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-medium">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#2563EB]"></span>Predikat B (84–91)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#D97706]"></span>Predikat C (76–83)</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-[#DC2626]"></span>Predikat D (&lt;76)</span>
+              <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-[#059669] border-t-2 border-dashed border-[#059669]"></span>KKM 76</span>
+            </div>
+          </div>
+          <div class="relative w-full h-72 sm:h-80">
+            <canvas id="barChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Grafik Donat Distribusi Predikat -->
+        <div class="lg:col-span-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-bold text-[#1E3A5F]">Distribusi Predikat Kelas</h3>
+            <p class="text-xs text-slate-500 mb-4">Proporsi capaian predikat dari 22 siswa aktif</p>
+          </div>
+          <div class="relative w-full h-56 flex items-center justify-center">
+            <canvas id="doughnutChart"></canvas>
+          </div>
+          <div id="predicate-legend-list" class="mt-4 grid grid-cols-2 gap-2 text-xs">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Kontrol Filter & Tabel Nilai Siswa -->
+      <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden" aria-label="Tabel Data Nilai Siswa">
+        <!-- Toolbar Filter & Aksi -->
+        <div class="p-5 border-b border-slate-200/80 bg-slate-50/60 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-[#1E3A5F]">Daftar Nilai & Predikat Siswa Kelas X AKL</h3>
+              <p class="text-xs text-slate-500">Menampilkan <span id="filtered-count" class="font-bold text-[#1E3A5F]">22</span> dari 22 siswa</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="resetFilters()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-600 bg-white border border-slate-300 hover:bg-slate-100 transition cursor-pointer">
+                Reset Filter
+              </button>
+              <button onclick="exportToCSV()" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-[#059669] hover:bg-emerald-700 shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Export CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Baris Input Filter -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <!-- Pencarian Nama -->
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </span>
+              <input type="text" id="filter-search" oninput="applyFilters()" placeholder="Cari nama siswa..."
+                class="w-full pl-9 pr-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E3A5F] focus:border-transparent" />
+            </div>
+
+            <!-- Filter Predikat -->
+            <div>
+              <select id="filter-predikat" onchange="applyFilters()"
+                class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+                <option value="ALL">Semua Predikat (A, B, C, D)</option>
+                <option value="A">Predikat A (92 – 100)</option>
+                <option value="B">Predikat B (84 – 91)</option>
+                <option value="C">Predikat C (76 – 83)</option>
+                <option value="D">Predikat D (&lt; 76)</option>
+              </select>
+            </div>
+
+            <!-- Filter Ketuntasan -->
+            <div>
+              <select id="filter-status" onchange="applyFilters()"
+                class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+                <option value="ALL">Semua Status Ketuntasan</option>
+                <option value="Tuntas">Tuntas (NR ≥ 76)</option>
+                <option value="Belum Tuntas">Belum Tuntas (NR &lt; 76)</option>
+              </select>
+            </div>
+
+            <!-- Pengurutan -->
+            <div>
+              <select id="filter-sort" onchange="applyFilters()"
+                class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+                <option value="no-asc">Urutkan: No. Absen (1 – 22)</option>
+                <option value="nr-desc">Urutkan: Nilai Tertinggi</option>
+                <option value="nr-asc">Urutkan: Nilai Terendah</option>
+                <option value="nama-asc">Urutkan: Nama (A – Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Responsif -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr id="table-head-row" class="bg-[#1E3A5F] text-white text-xs uppercase tracking-wider">
+                <!-- Header tabel dirender dinamis sesuai periode aktif -->
+              </tr>
+            </thead>
+            <tbody id="student-table-body" class="divide-y divide-slate-200 text-sm">
+              <!-- Baris siswa dirender dinamis oleh JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- State Kosong Jika Filter Tidak Menemukan Data -->
+        <div id="empty-state" class="hidden py-12 px-4 text-center">
+          <p class="text-base font-semibold text-slate-700">Tidak ada data siswa yang sesuai dengan kriteria filter.</p>
+          <p class="text-xs text-slate-500 mt-1">Coba ubah kata kunci pencarian atau atur ulang filter predikat/ketuntasan.</p>
+          <button onclick="resetFilters()" class="mt-4 px-4 py-2 rounded-xl text-xs font-semibold bg-[#1E3A5F] text-white hover:bg-[#2B4F7E] transition cursor-pointer">
+            Tampilkan Semua Siswa
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         VIEW 2: TEMUAN AUDIT & PERBAIKAN DOKUMEN
+         ========================================================= -->
+    <div id="view-audit" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <span class="px-2.5 py-1 text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 rounded-lg">Laporan Audit Kualitas Data</span>
+            <h2 class="text-xl font-extrabold text-[#1E3A5F] mt-2">5 Temuan Utama & Perbaikan Dokumen Rekapitulasi Nilai</h2>
+            <p class="text-sm text-slate-600 mt-1">Hasil verifikasi rumus Excel, kelengkapan sub-nilai, dan anomali distribusi pada file asli <em>daftar nilai seni budaya kelas x AKL.xlsx</em>.</p>
+          </div>
+          <button onclick="switchTab('genap')" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-[#1E3A5F] text-white hover:bg-[#2B4F7E] transition shrink-0 cursor-pointer">
+            Kembali ke Dashboard Nilai →
+          </button>
+        </div>
+
+        <!-- Ringkasan Dampak Perbaikan -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Rata-Rata Semester Genap</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span class="text-sm line-through text-slate-400">83,05</span>
+              <span class="text-2xl font-extrabold text-[#059669]">83,43</span>
+              <span class="text-xs font-semibold text-[#059669]">(+0,38 poin)</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Koreksi Nilai Auliani (Absen 01)</div>
+            <div class="mt-1 flex items-baseline gap-2">
+              <span class="text-sm line-through text-red-500">78,75 (C)</span>
+              <span class="text-2xl font-extrabold text-[#1E3A5F]">87,10 (B)</span>
+              <span class="text-xs font-semibold text-blue-600">(+8,35 poin)</span>
+            </div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Perubahan Sebaran Predikat Genap</div>
+            <div class="mt-1 text-sm font-bold text-slate-800">
+              Predikat B naik dari <span class="text-slate-500">10</span> menjadi <span class="text-[#059669]">11 siswa</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daftar 5 Temuan Audit -->
+        <div class="space-y-4">
+          <!-- Temuan 1 -->
+          <div class="p-5 rounded-2xl border-l-4 border-[#059669] bg-emerald-50/40 border border-emerald-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-[#1E3A5F]">1. Kesalahan Rumus Pembagi Tugas (Formula Bug) pada Semester Genap — AULIANI</h3>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 text-emerald-800">Telah Diperbaiki</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Pada sel <code class="px-1.5 py-0.5 bg-white rounded border text-xs font-mono">Y10</code> (Rata-rata Tugas Q Semester Genap milik <strong>AULIANI</strong>), tertulis rumus <code class="px-1.5 py-0.5 bg-red-50 text-red-700 rounded border border-red-200 text-xs font-mono">=SUM(V10:X10)/400*100</code>. Pembagi <strong>400</strong> merupakan salinan keliru dari Semester Ganjil yang memiliki 4 komponen tugas, padahal Semester Genap hanya memiliki <strong>3 komponen tugas</strong> dan sel <code class="px-1.5 py-0.5 bg-white rounded border text-xs font-mono">X10</code> (Evaluasi Bab 6) dalam keadaan kosong.
+            </p>
+            <div class="mt-3 p-3 bg-white rounded-xl border border-emerald-200 text-xs text-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span><strong>Solusi Diterapkan:</strong> Mengubah rumus menjadi <code class="font-mono text-[#059669] font-bold">=AVERAGE(V10:X10)</code> (rata-rata dari 78 dan 89 = <strong>83,50</strong>), sehingga NR Auliani terkoreksi dari <strong>78,75 (C)</strong> menjadi <strong>87,10 (B)</strong>.</span>
+              <button onclick="openStudentModal(1)" class="px-3 py-1.5 rounded-lg bg-[#1E3A5F] text-white font-semibold hover:bg-[#2B4F7E] shrink-0 cursor-pointer">Lihat Detail Auliani</button>
+            </div>
+          </div>
+
+          <!-- Temuan 2 -->
+          <div class="p-5 rounded-2xl border-l-4 border-[#DC2626] bg-red-50/30 border border-red-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-[#1E3A5F]">2. Ketidaklengkapan Data Tugas (Sel Kosong vs. Nilai 0) pada Semester Ganjil</h3>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-red-100 text-red-800">6 Siswa Belum Tuntas</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Sebanyak <strong>6 siswa</strong> (<strong>Nurfadilah, Nurlela Arifin, Riska, Asriadi, Syahrul,</strong> dan <strong>Emi Helmy</strong>) memiliki sel kosong pada <em>Bab 2, Evaluasi Bab 1, Evaluasi Bab 2,</em> dan <em>Makalah Bab 1</em>, sedangkan kolom <em>Pameran</em> diisi angka <strong>0</strong>. Fungsi <code class="px-1.5 py-0.5 bg-white rounded border text-xs font-mono">=AVERAGE(F:I)</code> mengabaikan sel kosong dan hanya menghitung angka 0 sehingga rata-rata tugas <code class="font-mono">Q = 0,00</code> dan seluruhnya berstatus <strong>Belum Tuntas</strong> (NR 57,00 – 68,60), meski nilai UTS (78) dan NUAS (75–90) sudah melampaui KKM.
+            </p>
+          </div>
+
+          <!-- Temuan 3 -->
+          <div class="p-5 rounded-2xl border-l-4 border-[#D97706] bg-amber-50/30 border border-amber-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-[#1E3A5F]">3. Anomali Sebaran Nilai Seragam (Indikasi Placeholder)</h3>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-amber-100 text-amber-800">Perlu Verifikasi Guru</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Seluruh 22 siswa memiliki nilai <strong>UTS Semester Ganjil identik sebesar 78</strong> (standar deviasi = 0,00). Selain itu, pada Semester Genap, siswa absen 03 hingga 22 memiliki nilai tugas yang seragam pada 4 kolom (Bab 5 = 85, Unsur SR = 78, Ev. Bab 5 = 85, Ev. Bab 6 = 85) sehingga nilai rata-rata tugas <code class="font-mono">Q</code> ke-20 siswa tersebut sama persis (<strong>82,67</strong>).
+            </p>
+          </div>
+
+          <!-- Temuan 4 -->
+          <div class="p-5 rounded-2xl border-l-4 border-blue-600 bg-blue-50/30 border border-blue-200/80">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-[#1E3A5F]">4. Kasus Remedial Semester Genap — ANDINI BIN S. (Absen 02)</h3>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-blue-100 text-blue-800">Tindak Lanjut Remedial</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>ANDINI BIN S.</strong> menjadi satu-satunya siswa yang <strong>Belum Tuntas</strong> pada Semester Genap dengan nilai rata <strong>70</strong> di seluruh komponen penilaian (dan sel <em>Evaluasi Bab 6</em> kosong), menghasilkan <strong>NR = 70,00 (Predikat D)</strong>. Perlu dijadwalkan program remedial dan pengisian komponen Evaluasi Bab 6.
+            </p>
+            <div class="mt-2">
+              <button onclick="openStudentModal(2)" class="px-3 py-1.5 rounded-lg bg-white border border-blue-300 text-[#1E3A5F] text-xs font-semibold hover:bg-blue-50 cursor-pointer">Simulasikan Nilai Remedial Andini →</button>
+            </div>
+          </div>
+
+          <!-- Temuan 5 -->
+          <div class="p-5 rounded-2xl border-l-4 border-slate-600 bg-slate-50 border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-base font-bold text-[#1E3A5F]">5. Standarisasi Kolom Ketuntasan, Predikat & Tipografi Tabel</h3>
+              <span class="px-2.5 py-0.5 text-xs font-bold rounded-full bg-slate-200 text-slate-800">Telah Distandarisasi</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Pada dokumen asli, kolom <strong>KETUNTASAN</strong> belum terisi rumus dan kolom <strong>PREDIKAT</strong> belum tersedia. Selain itu ditemukan 6 baris nomor kosong di akhir tabel (No. 23–28) serta ketidakkonsistenan penulisan kapitalisasi nama sekolah, kelas, dan nama siswa (<em>DIAN NoVITA SARI</em>, <em>SRI AGGRAINI</em>). Seluruhnya telah dibersihkan dan dilengkapi rumus logika otomatis berdasarkan KKM 76.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL RINCIAN SISWA & SIMULASI PERHITUNGAN ULANG
+       ========================================================= -->
+  <div id="student-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-8 animate-fadeIn">
+      <!-- Header Modal -->
+      <div class="bg-gradient-to-r from-[#1E3A5F] to-[#2B4F7E] text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modal-absen" class="px-2.5 py-0.5 text-xs font-bold bg-white/20 rounded-full">Absen #01</span>
+            <span id="modal-audit-tag" class="hidden px-2.5 py-0.5 text-xs font-bold bg-amber-400 text-slate-900 rounded-full">Catatan Audit</span>
+          </div>
+          <h2 id="modal-nama" class="text-xl sm:text-2xl font-extrabold mt-1">AULIANI</h2>
+          <p class="text-xs text-blue-100">Kelas X AKL • Mata Pelajaran Seni Budaya • KKM: 76</p>
+        </div>
+        <button onclick="closeStudentModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer" aria-label="Tutup Modal">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Body Modal -->
+      <div class="p-6 space-y-6 max-h-[80vh] overflow-y-auto">
+        <!-- Catatan Audit Otomatis Siswa -->
+        <div id="modal-audit-box" class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-900">
+          <!-- Diisi dinamis -->
+        </div>
+
+        <!-- Ringkasan Perbandingan 3 Periode -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+            <div class="text-xs font-semibold text-slate-500 uppercase">Semester Ganjil</div>
+            <div id="modal-nr-ganjil" class="text-2xl font-extrabold text-[#1E3A5F] mt-1">77,85</div>
+            <div id="modal-badge-ganjil" class="mt-1.5 inline-block"></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-center">
+            <div class="text-xs font-semibold text-emerald-800 uppercase">Semester Genap (Terkoreksi)</div>
+            <div id="modal-nr-genap" class="text-2xl font-extrabold text-[#059669] mt-1">87,10</div>
+            <div id="modal-badge-genap" class="mt-1.5 inline-block"></div>
+          </div>
+          <div class="p-4 rounded-2xl bg-blue-50/60 border border-blue-200 text-center">
+            <div class="text-xs font-semibold text-blue-800 uppercase">Rata-Rata Tahunan</div>
+            <div id="modal-nr-tahunan" class="text-2xl font-extrabold text-blue-900 mt-1">82,48</div>
+            <div id="modal-badge-tahunan" class="mt-1.5 inline-block"></div>
+          </div>
+        </div>
+
+        <!-- Rincian Sub-Nilai Ganjil & Genap -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Kolom Kiri: Rincian Semester Ganjil -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Rincian Semester Ganjil</h4>
+              <span class="text-xs font-semibold text-slate-500">Bobot: P + Q + UTS + 2×NUAS</span>
+            </div>
+            <div id="modal-detail-ganjil" class="p-4 space-y-2 text-xs sm:text-sm">
+              <!-- Diisi dinamis -->
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Rincian Semester Genap -->
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <div class="bg-slate-100 px-4 py-2.5 border-b border-slate-200 flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-[#1E3A5F]">Rincian Semester Genap</h4>
+              <span class="text-xs font-semibold text-slate-500">Bobot: P + Q + UTS + 2×NUAS</span>
+            </div>
+            <div id="modal-detail-genap" class="p-4 space-y-2 text-xs sm:text-sm">
+              <!-- Diisi dinamis -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator Hitung Ulang Nilai Interaktif -->
+        <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h4 class="text-sm font-bold text-[#1E3A5F] flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+                <span>Simulasi Hitung Ulang Nilai & Remedial (What-If Calculator)</span>
+              </h4>
+              <p class="text-xs text-slate-500">Ubah komponen nilai di bawah untuk menguji proyeksi Nilai Rapor (NR) dan Predikat siswa secara langsung.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="sim-semester" onchange="loadSimulatorInputs()" class="px-3 py-1.5 text-xs font-semibold bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1E3A5F]">
+                <option value="genap">Simulasi Semester Genap</option>
+                <option value="ganjil">Simulasi Semester Ganjil</option>
+              </select>
+              <button onclick="loadSimulatorInputs()" class="px-3 py-1.5 text-xs font-semibold text-slate-600 bg-white border border-slate-300 rounded-xl hover:bg-slate-100 cursor-pointer">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Rata-rata Harian (P)</label>
+              <input type="number" id="sim-p" min="0" max="100" step="0.01" oninput="calculateSimulation()"
+                class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1E3A5F]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Rata-rata Tugas (Q)</label>
+              <input type="number" id="sim-q" min="0" max="100" step="0.01" oninput="calculateSimulation()"
+                class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1E3A5F]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nilai UTS</label>
+              <input type="number" id="sim-uts" min="0" max="100" step="0.01" oninput="calculateSimulation()"
+                class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1E3A5F]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nilai NUAS (Bobot 2×)</label>
+              <input type="number" id="sim-uas" min="0" max="100" step="0.01" oninput="calculateSimulation()"
+                class="w-full px-3 py-2 text-sm font-bold bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-[#1E3A5F]" />
+            </div>
+          </div>
+
+          <!-- Hasil Proyeksi Simulasi -->
+          <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="text-xs text-slate-600">
+              Total Nilai Akhir (NA): <span id="sim-na" class="font-bold text-slate-900">435,50</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-semibold text-slate-600">Proyeksi Nilai Rapor (NR):</span>
+              <span id="sim-nr" class="text-xl font-extrabold text-[#1E3A5F]">87,10</span>
+              <span id="sim-badge"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-500 border-t border-slate-200 mt-8">
+    Dashboard Rekapitulasi & Analisis Nilai Seni Budaya • Kelas X AKL SMKN 2 Luwu Utara • Tahun Pelajaran 2024/2025
+  </footer>
+
+  <!-- =========================================================
+       SCRIPT DATA & LOGIKA INTERAKTIF DASHBOARD
+       ========================================================= -->
+  <script>
+    // Data lengkap 22 siswa Kelas X AKL SMKN 2 Luwu Utara (TP 2024/2025)
+    const STUDENTS_DATA = [
+      {"no": 1, "nama": "AULIANI", "ganjil": {"bab1": 85, "bab2": 85, "p": 85, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 90, "q": 86.25, "uts": 78, "uas": 70, "na": 389.25, "nr": 77.85}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 89, "ev6": null, "q": 83.5, "q_orig": 41.75, "uts": 89, "uas": 89, "na": 435.5, "nr": 87.1, "nr_orig": 78.75}, "tahunan": {"nr": 82.47}},
+      {"no": 2, "nama": "ANDINI BIN S.", "ganjil": {"bab1": 70, "bab2": 70, "p": 70, "ev1": 70, "ev2": 70, "makalah": 70, "pameran": 90, "q": 75, "uts": 78, "uas": 88, "na": 399, "nr": 79.8}, "genap": {"bab5": 70, "bab6": 70, "p": 70, "unsur": 70, "ev5": 70, "ev6": null, "q": 70.0, "q_orig": 70, "uts": 70, "uas": 70, "na": 350.0, "nr": 70.0, "nr_orig": 70}, "tahunan": {"nr": 74.9}},
+      {"no": 3, "nama": "AMALIA R.", "ganjil": {"bab1": 85, "bab2": 85, "p": 85, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 90, "q": 86.25, "uts": 78, "uas": 81, "na": 411.25, "nr": 82.25}, "genap": {"bab5": 85, "bab6": 90, "p": 87.5, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 80, "uas": 86, "na": 422.17, "nr": 84.43, "nr_orig": 84.43}, "tahunan": {"nr": 83.34}},
+      {"no": 4, "nama": "EMY SYAHRA N.", "ganjil": {"bab1": 87, "bab2": 87, "p": 87, "ev1": 87, "ev2": 87, "makalah": 87, "pameran": 95, "q": 89, "uts": 78, "uas": 81, "na": 416, "nr": 83.2}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 90, "uas": 87, "na": 431.67, "nr": 86.33, "nr_orig": 86.33}, "tahunan": {"nr": 84.77}},
+      {"no": 5, "nama": "DEWI", "ganjil": {"bab1": 85, "bab2": 85, "p": 85, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 90, "q": 86.25, "uts": 78, "uas": 85, "na": 419.25, "nr": 83.85}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 87, "uas": 86, "na": 426.67, "nr": 85.33, "nr_orig": 85.33}, "tahunan": {"nr": 84.59}},
+      {"no": 6, "nama": "DIAN NOVITA SARI", "ganjil": {"bab1": 85, "bab2": 85, "p": 85, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 80, "q": 83.75, "uts": 78, "uas": 70, "na": 386.75, "nr": 77.35}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 88, "uas": 80, "na": 415.67, "nr": 83.13, "nr_orig": 83.13}, "tahunan": {"nr": 80.24}},
+      {"no": 7, "nama": "MUSDALIFAH", "ganjil": {"bab1": 85, "bab2": 85, "p": 85, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 90, "q": 86.25, "uts": 78, "uas": 61, "na": 371.25, "nr": 74.25}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 86, "uas": 85, "na": 423.67, "nr": 84.73, "nr_orig": 84.73}, "tahunan": {"nr": 79.49}},
+      {"no": 8, "nama": "MARYAM", "ganjil": {"bab1": 85, "bab2": 85, "p": 85, "ev1": 85, "ev2": 85, "makalah": 86, "pameran": 95, "q": 87.75, "uts": 78, "uas": 81, "na": 412.75, "nr": 82.55}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 87, "uas": 86, "na": 426.67, "nr": 85.33, "nr_orig": 85.33}, "tahunan": {"nr": 83.94}},
+      {"no": 9, "nama": "NURFADILAH", "ganjil": {"bab1": 85, "bab2": null, "p": 85, "ev1": null, "ev2": null, "makalah": null, "pameran": 0, "q": 0, "uts": 78, "uas": 61, "na": 285, "nr": 57}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 87, "uas": 80, "na": 414.67, "nr": 82.93, "nr_orig": 82.93}, "tahunan": {"nr": 69.97}},
+      {"no": 10, "nama": "NURJANNAH", "ganjil": {"bab1": 85, "bab2": 85, "p": 85, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 89, "q": 86, "uts": 78, "uas": 86, "na": 421, "nr": 84.2}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 88, "uas": 85, "na": 425.67, "nr": 85.13, "nr_orig": 85.13}, "tahunan": {"nr": 84.66}},
+      {"no": 11, "nama": "NURLELA ARIFIN", "ganjil": {"bab1": 85, "bab2": null, "p": 85, "ev1": null, "ev2": null, "makalah": null, "pameran": 0, "q": 0, "uts": 78, "uas": 75, "na": 313, "nr": 62.6}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 80, "uas": 80, "na": 407.67, "nr": 81.53, "nr_orig": 81.53}, "tahunan": {"nr": 72.06}},
+      {"no": 12, "nama": "NURUL ARISKA", "ganjil": {"bab1": 85, "bab2": 86, "p": 85.5, "ev1": 85, "ev2": 0, "makalah": 85, "pameran": 0, "q": 42.5, "uts": 78, "uas": 90, "na": 386, "nr": 77.2}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 87, "uas": 80, "na": 414.67, "nr": 82.93, "nr_orig": 82.93}, "tahunan": {"nr": 80.06}},
+      {"no": 13, "nama": "ROSMALIA", "ganjil": {"bab1": 86, "bab2": 86, "p": 86, "ev1": 87, "ev2": 87, "makalah": 85, "pameran": 90, "q": 87.25, "uts": 78, "uas": 90, "na": 431.25, "nr": 86.25}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 87, "uas": 89, "na": 432.67, "nr": 86.53, "nr_orig": 86.53}, "tahunan": {"nr": 86.39}},
+      {"no": 14, "nama": "RISKA", "ganjil": {"bab1": 85, "bab2": null, "p": 85, "ev1": null, "ev2": null, "makalah": null, "pameran": 0, "q": 0, "uts": 78, "uas": 90, "na": 343, "nr": 68.6}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 88, "uas": 80, "na": 415.67, "nr": 83.13, "nr_orig": 83.13}, "tahunan": {"nr": 75.86}},
+      {"no": 15, "nama": "SARTINA", "ganjil": {"bab1": 85, "bab2": 86, "p": 85.5, "ev1": 85, "ev2": 85, "makalah": 86, "pameran": 95, "q": 87.75, "uts": 78, "uas": 90, "na": 431.25, "nr": 86.25}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 86, "uas": 80, "na": 413.67, "nr": 82.73, "nr_orig": 82.73}, "tahunan": {"nr": 84.49}},
+      {"no": 16, "nama": "SALMAWATI", "ganjil": {"bab1": 85, "bab2": 85, "p": 85, "ev1": 85, "ev2": 80, "makalah": 80, "pameran": 90, "q": 83.75, "uts": 78, "uas": 70, "na": 386.75, "nr": 77.35}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 85, "uas": 85, "na": 422.67, "nr": 84.53, "nr_orig": 84.53}, "tahunan": {"nr": 80.94}},
+      {"no": 17, "nama": "SRI ANGGRAINI", "ganjil": {"bab1": 87, "bab2": 88, "p": 87.5, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 95, "q": 87.5, "uts": 78, "uas": 90, "na": 433, "nr": 86.6}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 85, "uas": 83, "na": 418.67, "nr": 83.73, "nr_orig": 83.73}, "tahunan": {"nr": 85.16}},
+      {"no": 18, "nama": "ASRIADI", "ganjil": {"bab1": 85, "bab2": null, "p": 85, "ev1": null, "ev2": null, "makalah": null, "pameran": 0, "q": 0, "uts": 78, "uas": 75, "na": 313, "nr": 62.6}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 85, "uas": 80, "na": 412.67, "nr": 82.53, "nr_orig": 82.53}, "tahunan": {"nr": 72.56}},
+      {"no": 19, "nama": "MUH. AL QALAM", "ganjil": {"bab1": 87, "bab2": 87, "p": 87, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 90, "q": 86.25, "uts": 78, "uas": 75, "na": 401.25, "nr": 80.25}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 87, "uas": 85, "na": 424.67, "nr": 84.93, "nr_orig": 84.93}, "tahunan": {"nr": 82.59}},
+      {"no": 20, "nama": "SYAHRUL", "ganjil": {"bab1": 85, "bab2": null, "p": 85, "ev1": null, "ev2": null, "makalah": null, "pameran": 0, "q": 0, "uts": 78, "uas": 90, "na": 343, "nr": 68.6}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 80, "uas": 80, "na": 407.67, "nr": 81.53, "nr_orig": 81.53}, "tahunan": {"nr": 75.06}},
+      {"no": 21, "nama": "ZET", "ganjil": {"bab1": 87, "bab2": 87, "p": 87, "ev1": 85, "ev2": 85, "makalah": 85, "pameran": 80, "q": 83.75, "uts": 78, "uas": 75, "na": 398.75, "nr": 79.75}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 85, "uas": 87, "na": 426.67, "nr": 85.33, "nr_orig": 85.33}, "tahunan": {"nr": 82.54}},
+      {"no": 22, "nama": "EMI HELMY", "ganjil": {"bab1": 85, "bab2": null, "p": 85, "ev1": null, "ev2": null, "makalah": null, "pameran": 0, "q": 0, "uts": 78, "uas": 90, "na": 343, "nr": 68.6}, "genap": {"bab5": 85, "bab6": 85, "p": 85, "unsur": 78, "ev5": 85, "ev6": 85, "q": 82.67, "q_orig": 82.67, "uts": 80, "uas": 80, "na": 407.67, "nr": 81.53, "nr_orig": 81.53}, "tahunan": {"nr": 75.06}}
+    ];
+
+    const KKM = 76;
+    let activePeriod = 'genap'; // Default ke Semester Genap (Terkoreksi)
+    let currentFilteredData = [];
+    let barChartInstance = null;
+    let doughnutChartInstance = null;
+    let selectedModalStudent = null;
+
+    // Utilitas Format Angka Indonesia (koma desimal)
+    function fmt(num, digits = 2) {
+      if (num === null || num === undefined || isNaN(num)) return '-';
+      return Number(num).toLocaleString('id-ID', {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      });
+    }
+
+    // Penentuan Predikat Berdasarkan KKM 76
+    function getPredicateInfo(nr) {
+      if (nr >= 92) {
+        return { grade: 'A', label: 'Sangat Baik', status: 'Tuntas', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-200', barColor: '#059669' };
+      } else if (nr >= 84) {
+        return { grade: 'B', label: 'Baik', status: 'Tuntas', badgeClass: 'bg-blue-100 text-blue-800 border-blue-200', barColor: '#2563EB' };
+      } else if (nr >= 76) {
+        return { grade: 'C', label: 'Cukup', status: 'Tuntas', badgeClass: 'bg-amber-100 text-amber-800 border-amber-200', barColor: '#D97706' };
+      } else {
+        return { grade: 'D', label: 'Kurang', status: 'Belum Tuntas', badgeClass: 'bg-red-100 text-red-800 border-red-200', barColor: '#DC2626' };
+      }
+    }
+
+    // Ambil Nilai Rapor (NR) sesuai periode aktif
+    function getStudentNR(student, period = activePeriod) {
+      if (period === 'ganjil') return student.ganjil.nr;
+      if (period === 'genap') return student.genap.nr;
+      return student.tahunan.nr;
+    }
+
+    // Cek catatan khusus audit per siswa
+    function getStudentAuditNote(student) {
+      if (student.no === 1) {
+        return {
+          type: 'fixed',
+          short: 'Terkoreksi (78,75 → 87,10)',
+          detail: 'Rumus rata-rata tugas Q Semester Genap diperbaiki dari =SUM(V10:X10)/400*100 menjadi =AVERAGE(V10:X10) karena hanya terdapat 3 kolom tugas dan sel Evaluasi Bab 6 kosong. Nilai Rapor Genap naik +8,35 poin dari 78,75 (C) menjadi 87,10 (B).'
+        };
+      }
+      if (student.no === 2) {
+        return {
+          type: 'remedial',
+          short: 'Remedial Genap (NR 70,00)',
+          detail: 'Seluruh komponen penilaian Semester Genap bernilai 70 dengan kolom Evaluasi Bab 6 kosong, sehingga NR = 70,00 (Belum Tuntas / Predikat D). Perlu program remedial Semester Genap.'
+        };
+      }
+      if ([9, 11, 14, 18, 20, 22].includes(student.no)) {
+        return {
+          type: 'warning',
+          short: 'Tugas Ganjil Kosong (Q = 0)',
+          detail: 'Pada Semester Ganjil, 4 kolom tugas/ulangan (Bab 2, Ev. Bab 1, Ev. Bab 2, Makalah) kosong dan Pameran bernilai 0 sehingga Q = 0,00 dan berstatus Belum Tuntas (NR ' + fmt(student.ganjil.nr) + '), meskipun UTS (78) dan NUAS (' + student.ganjil.uas + ') di atas KKM.'
+        };
+      }
+      if (student.no === 7) {
+        return {
+          type: 'warning',
+          short: 'Belum Tuntas Ganjil (NUAS 61)',
+          detail: 'Pada Semester Ganjil memperoleh NR 74,25 (Belum Tuntas) akibat nilai NUAS = 61, namun berhasil meningkat signifikan pada Semester Genap menjadi NR 84,73 (Predikat B).'
+        };
+      }
+      if (student.no === 12) {
+        return {
+          type: 'info',
+          short: '2 Tugas Ganjil Bernilai 0',
+          detail: 'Pada Semester Ganjil, Evaluasi Bab 2 dan Pameran bernilai 0 sehingga rata-rata tugas Q = 42,50 (NR 77,20 - Tuntas).'
+        };
+      }
+      return null;
+    }
+
+    // Tampilkan Notifikasi Toast
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Navigasi Tab Utama
+    function switchTab(tab) {
+      const tabs = ['ganjil', 'genap', 'tahunan', 'audit'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        if (t === tab) {
+          btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-[#1E3A5F] shadow-md transition-all duration-200 flex items-center gap-2 cursor-pointer' + (t === 'audit' ? ' ml-auto' : '');
+        } else {
+          btn.className = 'tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold text-blue-100 hover:bg-white/10 transition-all duration-200 flex items-center gap-2 cursor-pointer' + (t === 'audit' ? ' ml-auto' : '');
+        }
+      });
+
+      if (tab === 'audit') {
+        document.getElementById('view-dashboard').classList.add('hidden');
+        document.getElementById('view-audit').classList.remove('hidden');
+      } else {
+        activePeriod = tab;
+        document.getElementById('view-audit').classList.add('hidden');
+        document.getElementById('view-dashboard').classList.remove('hidden');
+        updatePeriodBanner();
+        applyFilters();
+      }
+    }
+
+    // Perbarui Banner Informasi Periode
+    function updatePeriodBanner() {
+      const titleEl = document.getElementById('period-title');
+      const descEl = document.getElementById('period-desc');
+      const dotEl = document.getElementById('period-dot');
+
+      if (activePeriod === 'ganjil') {
+        titleEl.textContent = 'Periode Aktif: Semester Ganjil (TP 2024/2025)';
+        descEl.textContent = '15 siswa tuntas (68,18%) dan 7 siswa belum tuntas (6 siswa terkendala tugas kosong/0 dan 1 siswa nilai NUAS di bawah KKM).';
+        dotEl.className = 'w-3 h-3 rounded-full bg-amber-500 shrink-0';
+      } else if (activePeriod === 'genap') {
+        titleEl.textContent = 'Periode Aktif: Semester Genap — Hasil Audit Terkoreksi';
+        descEl.textContent = '21 siswa tuntas (95,45%). Nilai Rapor Auliani telah diperbaiki dari 78,75 (C) menjadi 87,10 (B) setelah koreksi pembagi tugas Q.';
+        dotEl.className = 'w-3 h-3 rounded-full bg-[#059669] shrink-0';
+      } else {
+        titleEl.textContent = 'Periode Aktif: Rekapitulasi Rata-Rata Akhir Tahun';
+        descEl.textContent = 'Gabungan rata-rata Nilai Rapor Semester Ganjil dan Semester Genap (Terkoreksi) untuk penentuan capaian tahunan.';
+        dotEl.className = 'w-3 h-3 rounded-full bg-[#1E3A5F] shrink-0';
+      }
+    }
+
+    // Perbarui 4 Kartu KPI Dinamis
+    function updateKPIs() {
+      const scores = STUDENTS_DATA.map(s => ({
+        no: s.no,
+        nama: s.nama,
+        nr: getStudentNR(s)
+      }));
+
+      const total = scores.reduce((acc, item) => acc + item.nr, 0);
+      const mean = total / scores.length;
+      const meanPred = getPredicateInfo(mean);
+
+      const passed = scores.filter(item => item.nr >= KKM).length;
+      const passRate = (passed / scores.length) * 100;
+
+      const sortedDesc = [...scores].sort((a, b) => b.nr - a.nr);
+      const maxStudent = sortedDesc[0];
+      const minStudent = sortedDesc[sortedDesc.length - 1];
+      const minPred = getPredicateInfo(minStudent.nr);
+
+      // Update DOM KPI
+      document.getElementById('kpi-mean').textContent = fmt(mean);
+      const meanPredEl = document.getElementById('kpi-mean-pred');
+      meanPredEl.textContent = `Predikat ${meanPred.grade}`;
+      meanPredEl.className = `px-2 py-0.5 text-xs font-bold rounded-lg border ${meanPred.badgeClass}`;
+
+      const diffKKM = mean - KKM;
+      document.getElementById('kpi-mean-sub').textContent = diffKKM >= 0
+        ? `Selisih +${fmt(diffKKM)} poin di atas KKM (76)`
+        : `Selisih ${fmt(diffKKM)} poin di bawah KKM (76)`;
+
+      document.getElementById('kpi-pass-rate').textContent = `${fmt(passRate)}%`;
+      document.getElementById('kpi-pass-count').textContent = `(${passed} / ${scores.length} Siswa)`;
+      document.getElementById('kpi-pass-bar').style.width = `${passRate}%`;
+
+      document.getElementById('kpi-max-val').textContent = fmt(maxStudent.nr);
+      document.getElementById('kpi-max-name').textContent = `${maxStudent.nama} (Absen ${String(maxStudent.no).padStart(2, '0')})`;
+
+      document.getElementById('kpi-min-val').textContent = fmt(minStudent.nr);
+      const minPredEl = document.getElementById('kpi-min-pred');
+      minPredEl.textContent = `Predikat ${minPred.grade}`;
+      minPredEl.className = `px-2 py-0.5 text-xs font-bold rounded-lg border ${minPred.badgeClass}`;
+      document.getElementById('kpi-min-name').textContent = `${minStudent.nama} (Absen ${String(minStudent.no).padStart(2, '0')})`;
+    }
+
+    // Filter & Pengurutan Data Siswa
+    function applyFilters() {
+      const searchVal = document.getElementById('filter-search').value.trim().toLowerCase();
+      const predVal = document.getElementById('filter-predikat').value;
+      const statusVal = document.getElementById('filter-status').value;
+      const sortVal = document.getElementById('filter-sort').value;
+
+      let list = STUDENTS_DATA.map(student => {
+        const nr = getStudentNR(student);
+        const predInfo = getPredicateInfo(nr);
+        return { ...student, currentNR: nr, predInfo };
+      });
+
+      // Filter pencarian nama
+      if (searchVal) {
+        list = list.filter(s => s.nama.toLowerCase().includes(searchVal) || String(s.no).includes(searchVal));
+      }
+
+      // Filter predikat
+      if (predVal !== 'ALL') {
+        list = list.filter(s => s.predInfo.grade === predVal);
+      }
+
+      // Filter ketuntasan
+      if (statusVal !== 'ALL') {
+        list = list.filter(s => s.predInfo.status === statusVal);
+      }
+
+      // Pengurutan
+      if (sortVal === 'nr-desc') {
+        list.sort((a, b) => b.currentNR - a.currentNR);
+      } else if (sortVal === 'nr-asc') {
+        list.sort((a, b) => a.currentNR - b.currentNR);
+      } else if (sortVal === 'nama-asc') {
+        list.sort((a, b) => a.nama.localeCompare(b.nama));
+      } else {
+        list.sort((a, b) => a.no - b.no);
+      }
+
+      currentFilteredData = list;
+      document.getElementById('filtered-count').textContent = list.length;
+
+      updateKPIs();
+      renderTable(list);
+      renderCharts(list);
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-predikat').value = 'ALL';
+      document.getElementById('filter-status').value = 'ALL';
+      document.getElementById('filter-sort').value = 'no-asc';
+      applyFilters();
+      showToast('Filter tampilan telah diatur ulang.');
+    }
+
+    // Render Tabel Nilai Siswa
+    function renderTable(list) {
+      const theadRow = document.getElementById('table-head-row');
+      const tbody = document.getElementById('student-table-body');
+      const emptyState = document.getElementById('empty-state');
+
+      if (activePeriod === 'tahunan') {
+        theadRow.innerHTML = `
+          <th class="py-3.5 px-4 font-semibold w-14 text-center">No</th>
+          <th class="py-3.5 px-4 font-semibold">Nama Siswa</th>
+          <th class="py-3.5 px-4 font-semibold text-center">NR Ganjil</th>
+          <th class="py-3.5 px-4 font-semibold text-center">NR Genap</th>
+          <th class="py-3.5 px-4 font-semibold text-center">Rata-Rata Tahunan</th>
+          <th class="py-3.5 px-4 font-semibold text-center">Ketuntasan</th>
+          <th class="py-3.5 px-4 font-semibold text-center">Predikat</th>
+          <th class="py-3.5 px-4 font-semibold text-right">Aksi</th>
+        `;
+      } else {
+        theadRow.innerHTML = `
+          <th class="py-3.5 px-4 font-semibold w-14 text-center">No</th>
+          <th class="py-3.5 px-4 font-semibold">Nama Siswa</th>
+          <th class="py-3.5 px-4 font-semibold text-center">Harian (P)</th>
+          <th class="py-3.5 px-4 font-semibold text-center">Tugas (Q)</th>
+          <th class="py-3.5 px-4 font-semibold text-center">UTS</th>
+          <th class="py-3.5 px-4 font-semibold text-center">NUAS</th>
+          <th class="py-3.5 px-4 font-semibold text-center">Nilai Rapor (NR)</th>
+          <th class="py-3.5 px-4 font-semibold text-center">Ketuntasan</th>
+          <th class="py-3.5 px-4 font-semibold text-center">Predikat</th>
+          <th class="py-3.5 px-4 font-semibold text-right">Aksi</th>
+        `;
+      }
+
+      if (list.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      tbody.innerHTML = list.map(s => {
+        const auditNote = getStudentAuditNote(s);
+        let auditBadgeHTML = '';
+        if (auditNote) {
+          const tagStyle = auditNote.type === 'fixed'
+            ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+            : auditNote.type === 'remedial'
+              ? 'bg-red-100 text-red-800 border-red-200'
+              : 'bg-amber-100 text-amber-800 border-amber-200';
+          auditBadgeHTML = `<span class="mt-1 inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold rounded-md border ${tagStyle}">${auditNote.short}</span>`;
+        }
+
+        const statusBadge = s.predInfo.status === 'Tuntas'
+          ? `<span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-emerald-50 text-[#059669] border border-emerald-200">Tuntas</span>`
+          : `<span class="px-2.5 py-1 text-xs font-semibold rounded-full bg-red-50 text-[#DC2626] border border-red-200">Belum Tuntas</span>`;
+
+        const predBadge = `<span class="inline-flex items-center justify-center px-2.5 py-1 text-xs font-bold rounded-lg border ${s.predInfo.badgeClass}">${s.predInfo.grade} (${s.predInfo.label})</span>`;
+
+        if (activePeriod === 'tahunan') {
+          return `
+            <tr class="hover:bg-slate-50/90 transition-colors group">
+              <td class="py-3.5 px-4 text-center font-semibold text-slate-500">${s.no}</td>
+              <td class="py-3.5 px-4">
+                <button onclick="openStudentModal(${s.no})" class="text-left font-bold text-[#1E3A5F] hover:underline cursor-pointer block">
+                  ${s.nama}
+                </button>
+                ${auditBadgeHTML}
+              </td>
+              <td class="py-3.5 px-4 text-center font-medium ${s.ganjil.nr < KKM ? 'text-[#DC2626] font-bold' : 'text-slate-700'}">${fmt(s.ganjil.nr)}</td>
+              <td class="py-3.5 px-4 text-center font-medium ${s.genap.nr < KKM ? 'text-[#DC2626] font-bold' : 'text-slate-700'}">${fmt(s.genap.nr)}</td>
+              <td class="py-3.5 px-4 text-center font-extrabold text-base text-[#1E3A5F]">${fmt(s.tahunan.nr)}</td>
+              <td class="py-3.5 px-4 text-center">${statusBadge}</td>
+              <td class="py-3.5 px-4 text-center">${predBadge}</td>
+              <td class="py-3.5 px-4 text-right">
+                <button onclick="openStudentModal(${s.no})" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-[#1E3A5F] hover:bg-[#1E3A5F] hover:text-white transition cursor-pointer">
+                  Detail
+                </button>
+              </td>
+            </tr>
+          `;
+        }
+
+        const sem = activePeriod === 'ganjil' ? s.ganjil : s.genap;
+        const correctedNRHint = (activePeriod === 'genap' && s.no === 1)
+          ? `<div class="text-[11px] text-slate-400 line-through">Awal: ${fmt(sem.nr_orig)}</div>`
+          : '';
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition-colors group">
+            <td class="py-3.5 px-4 text-center font-semibold text-slate-500">${s.no}</td>
+            <td class="py-3.5 px-4">
+              <button onclick="openStudentModal(${s.no})" class="text-left font-bold text-[#1E3A5F] hover:underline cursor-pointer block">
+                ${s.nama}
+              </button>
+              ${auditBadgeHTML}
+            </td>
+            <td class="py-3.5 px-4 text-center text-slate-700 font-medium">${fmt(sem.p)}</td>
+            <td class="py-3.5 px-4 text-center font-medium ${sem.q === 0 ? 'text-[#DC2626] font-bold' : 'text-slate-700'}">${fmt(sem.q)}</td>
+            <td class="py-3.5 px-4 text-center text-slate-700 font-medium">${fmt(sem.uts, 0)}</td>
+            <td class="py-3.5 px-4 text-center text-slate-700 font-medium">${fmt(sem.uas, 0)}</td>
+            <td class="py-3.5 px-4 text-center">
+              <span class="font-extrabold text-base ${sem.nr < KKM ? 'text-[#DC2626]' : 'text-[#1E3A5F]'}">${fmt(sem.nr)}</span>
+              ${correctedNRHint}
+            </td>
+            <td class="py-3.5 px-4 text-center">${statusBadge}</td>
+            <td class="py-3.5 px-4 text-center">${predBadge}</td>
+            <td class="py-3.5 px-4 text-right">
+              <button onclick="openStudentModal(${s.no})" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-[#1E3A5F] hover:bg-[#1E3A5F] hover:text-white transition cursor-pointer">
+                Detail
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Plugin Garis Referensi KKM 76 pada Chart.js
+    const kkmLinePlugin = {
+      id: 'kkmLine',
+      afterDatasetsDraw(chart) {
+        const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+        if (!y) return;
+        const yPos = y.getPixelForValue(KKM);
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([6, 4]);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#059669';
+        ctx.moveTo(left, yPos);
+        ctx.lineTo(right, yPos);
+        ctx.stroke();
+
+        // Label KKM 76 di sisi kanan garis
+        ctx.fillStyle = '#059669';
+        ctx.font = 'bold 11px Inter, sans-serif';
+        ctx.fillText('KKM: 76', right - 52, yPos - 6);
+        ctx.restore();
+      }
+    };
+
+    // Render Grafik Batang & Donat
+    function renderCharts(list) {
+      const barCtx = document.getElementById('barChart').getContext('2d');
+      const doughnutCtx = document.getElementById('doughnutChart').getContext('2d');
+
+      if (barChartInstance) barChartInstance.destroy();
+      if (doughnutChartInstance) doughnutChartInstance.destroy();
+
+      const labels = list.map(s => `${s.no}. ${s.nama.split(' ')[0]}`);
+      const values = list.map(s => s.currentNR);
+      const colors = list.map(s => s.predInfo.barColor);
+
+      barChartInstance = new Chart(barCtx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Nilai Rapor (NR)',
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 6,
+            maxBarThickness: 28
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const student = list[idx];
+              if (student) openStudentModal(student.no);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1E3A5F',
+              padding: 12,
+              cornerRadius: 10,
+              callbacks: {
+                title: (items) => {
+                  const s = list[items[0].dataIndex];
+                  return `${s.no}. ${s.nama}`;
+                },
+                label: (item) => {
+                  const s = list[item.dataIndex];
+                  return [
+                    `Nilai Rapor: ${fmt(s.currentNR)}`,
+                    `Predikat: ${s.predInfo.grade} (${s.predInfo.label})`,
+                    `Status: ${s.predInfo.status}`
+                  ];
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              min: 45,
+              max: 100,
+              grid: { color: '#E2E8F0' },
+              ticks: { font: { family: 'Inter', size: 11 } }
+            },
+            x: {
+              grid: { display: false },
+              ticks: {
+                font: { family: 'Inter', size: 10, weight: '600' },
+                maxRotation: 45,
+                minRotation: 30
+              }
+            }
+          }
+        },
+        plugins: [kkmLinePlugin]
+      });
+
+      // Hitung distribusi predikat dari seluruh kelas (22 siswa) pada periode aktif
+      const allScores = STUDENTS_DATA.map(s => getPredicateInfo(getStudentNR(s)).grade);
+      const counts = {
+        A: allScores.filter(g => g === 'A').length,
+        B: allScores.filter(g => g === 'B').length,
+        C: allScores.filter(g => g === 'C').length,
+        D: allScores.filter(g => g === 'D').length
+      };
+
+      doughnutChartInstance = new Chart(doughnutCtx, {
+        type: 'doughnut',
+        data: {
+          labels: ['Predikat A (92-100)', 'Predikat B (84-91)', 'Predikat C (76-83)', 'Predikat D (<76)'],
+          datasets: [{
+            data: [counts.A, counts.B, counts.C, counts.D],
+            backgroundColor: ['#059669', '#2563EB', '#D97706', '#DC2626'],
+            borderWidth: 3,
+            borderColor: '#FFFFFF',
+            hoverOffset: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#1E3A5F',
+              padding: 10,
+              cornerRadius: 10,
+              callbacks: {
+                label: (ctx) => {
+                  const val = ctx.raw;
+                  const pct = ((val / 22) * 100).toFixed(1).replace('.', ',');
+                  return ` ${val} Siswa (${pct}%)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      // Render legenda ringkas di bawah grafik donat
+      const legendItems = [
+        { grade: 'A', range: '92–100', count: counts.A, color: 'bg-[#059669]' },
+        { grade: 'B', range: '84–91', count: counts.B, color: 'bg-[#2563EB]' },
+        { grade: 'C', range: '76–83', count: counts.C, color: 'bg-[#D97706]' },
+        { grade: 'D', range: '< 76', count: counts.D, color: 'bg-[#DC2626]' }
+      ];
+      document.getElementById('predicate-legend-list').innerHTML = legendItems.map(item => `
+        <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full ${item.color}"></span>
+            <span class="font-bold text-slate-700">Predikat ${item.grade}</span>
+            <span class="text-[11px] text-slate-400">(${item.range})</span>
+          </div>
+          <span class="font-extrabold text-[#1E3A5F]">${item.count}</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // MODAL DETAIL SISWA & SIMULATOR HITUNG ULANG
+    // =========================================================
+    function openStudentModal(studentNo) {
+      const s = STUDENTS_DATA.find(item => item.no === studentNo);
+      if (!s) return;
+      selectedModalStudent = s;
+
+      document.getElementById('modal-absen').textContent = `Absen #${String(s.no).padStart(2, '0')}`;
+      document.getElementById('modal-nama').textContent = s.nama;
+
+      const auditNote = getStudentAuditNote(s);
+      const auditTag = document.getElementById('modal-audit-tag');
+      const auditBox = document.getElementById('modal-audit-box');
+
+      if (auditNote) {
+        auditTag.classList.remove('hidden');
+        auditBox.classList.remove('hidden');
+        auditBox.innerHTML = `<strong>Catatan Audit & Tindak Lanjut:</strong> ${auditNote.detail}`;
+      } else {
+        auditTag.classList.add('hidden');
+        auditBox.classList.add('hidden');
+      }
+
+      // Ringkasan 3 periode
+      const pGanjil = getPredicateInfo(s.ganjil.nr);
+      const pGenap = getPredicateInfo(s.genap.nr);
+      const pTahunan = getPredicateInfo(s.tahunan.nr);
+
+      document.getElementById('modal-nr-ganjil').textContent = fmt(s.ganjil.nr);
+      document.getElementById('modal-badge-ganjil').innerHTML = `<span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${pGanjil.badgeClass}">Predikat ${pGanjil.grade} • ${pGanjil.status}</span>`;
+
+      document.getElementById('modal-nr-genap').textContent = fmt(s.genap.nr);
+      document.getElementById('modal-badge-genap').innerHTML = `<span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${pGenap.badgeClass}">Predikat ${pGenap.grade} • ${pGenap.status}</span>`;
+
+      document.getElementById('modal-nr-tahunan').textContent = fmt(s.tahunan.nr);
+      document.getElementById('modal-badge-tahunan').innerHTML = `<span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${pTahunan.badgeClass}">Predikat ${pTahunan.grade} • ${pTahunan.status}</span>`;
+
+      // Rincian Sub-nilai Semester Ganjil
+      const g = s.ganjil;
+      document.getElementById('modal-detail-ganjil').innerHTML = `
+        <div class="flex justify-between"><span>Ulangan Harian Bab 1:</span><span class="font-semibold">${fmt(g.bab1, 0)}</span></div>
+        <div class="flex justify-between"><span>Ulangan Harian Bab 2:</span><span class="font-semibold ${g.bab2 === null ? 'text-red-600' : ''}">${g.bab2 === null ? 'Kosong' : fmt(g.bab2, 0)}</span></div>
+        <div class="flex justify-between pt-1 border-t border-slate-100 text-[#1E3A5F] font-bold"><span>Rata-rata Harian (P):</span><span>${fmt(g.p)}</span></div>
+        <div class="flex justify-between"><span>Evaluasi Bab 1:</span><span class="font-semibold ${g.ev1 === null ? 'text-red-600' : ''}">${g.ev1 === null ? 'Kosong' : fmt(g.ev1, 0)}</span></div>
+        <div class="flex justify-between"><span>Evaluasi Bab 2:</span><span class="font-semibold ${g.ev2 === null ? 'text-red-600' : ''}">${g.ev2 === null ? 'Kosong' : fmt(g.ev2, 0)}</span></div>
+        <div class="flex justify-between"><span>Makalah Bab 1:</span><span class="font-semibold ${g.makalah === null ? 'text-red-600' : ''}">${g.makalah === null ? 'Kosong' : fmt(g.makalah, 0)}</span></div>
+        <div class="flex justify-between"><span>Tugas Pameran:</span><span class="font-semibold ${g.pameran === 0 ? 'text-red-600' : ''}">${fmt(g.pameran, 0)}</span></div>
+        <div class="flex justify-between pt-1 border-t border-slate-100 text-[#1E3A5F] font-bold"><span>Rata-rata Tugas (Q):</span><span>${fmt(g.q)}</span></div>
+        <div class="flex justify-between"><span>Nilai UTS:</span><span class="font-semibold">${fmt(g.uts, 0)}</span></div>
+        <div class="flex justify-between"><span>Nilai NUAS:</span><span class="font-semibold">${fmt(g.uas, 0)}</span></div>
+        <div class="flex justify-between pt-2 border-t border-slate-200 font-extrabold text-[#1E3A5F]"><span>Nilai Akhir (NA) / NR:</span><span>${fmt(g.na)} / ${fmt(g.nr)}</span></div>
+      `;
+
+      // Rincian Sub-nilai Semester Genap
+      const gn = s.genap;
+      const origNote = (s.no === 1) ? ` <span class="text-xs text-red-500 line-through">(${fmt(gn.q_orig)})</span>` : '';
+      document.getElementById('modal-detail-genap').innerHTML = `
+        <div class="flex justify-between"><span>Ulangan Harian Bab 5:</span><span class="font-semibold">${fmt(gn.bab5, 0)}</span></div>
+        <div class="flex justify-between"><span>Ulangan Harian Bab 6:</span><span class="font-semibold">${fmt(gn.bab6, 0)}</span></div>
+        <div class="flex justify-between pt-1 border-t border-slate-100 text-[#1E3A5F] font-bold"><span>Rata-rata Harian (P):</span><span>${fmt(gn.p)}</span></div>
+        <div class="flex justify-between"><span>Tugas Unsur-unsur Seni Rupa:</span><span class="font-semibold">${fmt(gn.unsur, 0)}</span></div>
+        <div class="flex justify-between"><span>Evaluasi Bab 5:</span><span class="font-semibold">${fmt(gn.ev5, 0)}</span></div>
+        <div class="flex justify-between"><span>Evaluasi Bab 6:</span><span class="font-semibold ${gn.ev6 === null ? 'text-amber-600' : ''}">${gn.ev6 === null ? 'Kosong' : fmt(gn.ev6, 0)}</span></div>
+        <div class="flex justify-between pt-1 border-t border-slate-100 text-[#059669] font-bold"><span>Rata-rata Tugas (Q):</span><span>${fmt(gn.q)}${origNote}</span></div>
+        <div class="flex justify-between"><span>Nilai UTS:</span><span class="font-semibold">${fmt(gn.uts, 0)}</span></div>
+        <div class="flex justify-between"><span>Nilai NUAS:</span><span class="font-semibold">${fmt(gn.uas, 0)}</span></div>
+        <div class="flex justify-between pt-2 border-t border-slate-200 font-extrabold text-[#059669]"><span>Nilai Akhir (NA) / NR:</span><span>${fmt(gn.na)} / ${fmt(gn.nr)}</span></div>
+      `;
+
+      // Set default simulator sesuai periode aktif
+      document.getElementById('sim-semester').value = (activePeriod === 'ganjil') ? 'ganjil' : 'genap';
+      loadSimulatorInputs();
+
+      document.getElementById('student-modal').classList.remove('hidden');
+    }
+
+    function closeStudentModal() {
+      document.getElementById('student-modal').classList.add('hidden');
+    }
+
+    function loadSimulatorInputs() {
+      if (!selectedModalStudent) return;
+      const semKey = document.getElementById('sim-semester').value;
+      const data = selectedModalStudent[semKey];
+      document.getElementById('sim-p').value = data.p;
+      document.getElementById('sim-q').value = data.q;
+      document.getElementById('sim-uts').value = data.uts;
+      document.getElementById('sim-uas').value = data.uas;
+      calculateSimulation();
+    }
+
+    function calculateSimulation() {
+      const p = parseFloat(document.getElementById('sim-p').value) || 0;
+      const q = parseFloat(document.getElementById('sim-q').value) || 0;
+      const uts = parseFloat(document.getElementById('sim-uts').value) || 0;
+      const uas = parseFloat(document.getElementById('sim-uas').value) || 0;
+
+      const na = p + q + uts + (2 * uas);
+      const nr = na / 5;
+      const pred = getPredicateInfo(nr);
+
+      document.getElementById('sim-na').textContent = fmt(na);
+      document.getElementById('sim-nr').textContent = fmt(nr);
+      document.getElementById('sim-badge').innerHTML = `<span class="px-2.5 py-1 text-xs font-bold rounded-full border ${pred.badgeClass}">Predikat ${pred.grade} (${pred.status})</span>`;
+    }
+
+    // Export CSV dari Data yang Sedang Difilter
+    function exportToCSV() {
+      if (!currentFilteredData.length) {
+        showToast('Tidak ada data untuk diekspor.');
+        return;
+      }
+
+      const headers = [
+        'No', 'Nama Siswa',
+        'NR Ganjil', 'Ketuntasan Ganjil', 'Predikat Ganjil',
+        'NR Genap (Terkoreksi)', 'Ketuntasan Genap', 'Predikat Genap',
+        'Rata-Rata Tahunan', 'Predikat Tahunan'
+      ];
+
+      const rows = currentFilteredData.map(s => {
+        const pGanjil = getPredicateInfo(s.ganjil.nr);
+        const pGenap = getPredicateInfo(s.genap.nr);
+        const pTahun = getPredicateInfo(s.tahunan.nr);
+        return [
+          s.no,
+          `"${s.nama}"`,
+          s.ganjil.nr.toFixed(2),
+          pGanjil.status,
+          pGanjil.grade,
+          s.genap.nr.toFixed(2),
+          pGenap.status,
+          pGenap.grade,
+          s.tahunan.nr.toFixed(2),
+          pTahun.grade
+        ].join(',');
+      });
+
+      const csvContent = 'data:text/csv;charset=utf-8,\uFEFF' + [headers.join(','), ...rows].join('\n');
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `Rekap_Nilai_Seni_Budaya_X_AKL_${activePeriod.toUpperCase()}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast('File CSV rekapitulasi nilai berhasil diunduh.');
+    }
+
+    // Tutup modal saat klik area luar atau tekan Escape
+    document.getElementById('student-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeStudentModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeStudentModal();
+    });
+
+    // =========================================================
+    // PENGELOLAAN UNGGAH & PENYIMPANAN LOGO KUSTOM (LOCALSTORAGE)
+    // =========================================================
+    function handleLogoUpload(event, type) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const dataUrl = e.target.result;
+        try {
+          localStorage.setItem('dashboard_logo_' + type, dataUrl);
+          applyCustomLogo(type, dataUrl);
+          showToast(type === 'tutwuri'
+            ? 'Logo Tut Wuri Handayani kustom berhasil dipasang.'
+            : 'Logo SMKN 2 Luwu Utara kustom berhasil dipasang.');
+        } catch (err) {
+          showToast('Ukuran gambar terlalu besar untuk disimpan otomatis, namun tetap ditampilkan sementara.');
+          applyCustomLogo(type, dataUrl);
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyCustomLogo(type, dataUrl) {
+      const imgEl = document.getElementById('custom-logo-' + type);
+      const svgEl = document.getElementById('svg-logo-' + type);
+      if (imgEl && svgEl && dataUrl) {
+        imgEl.src = dataUrl;
+        imgEl.classList.remove('hidden');
+        svgEl.classList.add('hidden');
+      }
+    }
+
+    function loadSavedLogos() {
+      ['tutwuri', 'skanda'].forEach(type => {
+        try {
+          const saved = localStorage.getItem('dashboard_logo_' + type);
+          if (saved) applyCustomLogo(type, saved);
+        } catch (e) {
+          // Abaikan jika akses localStorage dibatasi browser
+        }
+      });
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedLogos();
+      switchTab('genap');
+    });
+  </script>
+</body>
+</html>
